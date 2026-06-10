@@ -11,7 +11,7 @@ const navItems = [
 
 export function BottomNav() {
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/80 backdrop-blur-xl border-t border-gray-100 safe-bottom">
+    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-gray-800/80 backdrop-blur-xl border-t border-gray-100 dark:border-gray-700 safe-bottom md:hidden">
       <div className="flex items-center justify-around h-16 max-w-lg mx-auto px-2">
         {navItems.map(({ to, icon: Icon, label }) => (
           <NavLink
@@ -20,7 +20,7 @@ export function BottomNav() {
             end={to === '/'}
             className={({ isActive }) =>
               `flex flex-col items-center gap-0.5 min-w-0 px-2 py-1 rounded-xl transition-colors ${
-                isActive ? 'text-primary-500' : 'text-gray-400 hover:text-gray-600'
+                isActive ? 'text-primary-500' : 'text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:text-gray-400 '
               }`
             }
           >

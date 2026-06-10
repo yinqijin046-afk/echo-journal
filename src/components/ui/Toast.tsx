@@ -27,10 +27,10 @@ const iconMap = {
 };
 
 const bgMap = {
-  success: 'bg-green-50 border-green-200',
-  error: 'bg-red-50 border-red-200',
-  warning: 'bg-amber-50 border-amber-200',
-  info: 'bg-blue-50 border-blue-200',
+  success: 'bg-green-50 dark:bg-green-900/30 border-green-200',
+  error: 'bg-red-50 dark:bg-red-900/30 border-red-200 dark:border-red-800',
+  warning: 'bg-amber-50 dark:bg-amber-900/30 border-amber-200',
+  info: 'bg-blue-50 dark:bg-blue-900/30 border-blue-200',
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -66,7 +66,7 @@ function ToastItem({ toast, onRemove }: { toast: Toast; onRemove: (id: string) =
   return (
     <div className={`flex items-center gap-2 px-4 py-3 rounded-xl border shadow-lg pointer-events-auto animate-slide-in-right ${bgMap[toast.type]}`}>
       {iconMap[toast.type]}
-      <span className="text-sm text-gray-800">{toast.message}</span>
+      <span className="text-sm text-gray-800 dark:text-gray-200">{toast.message}</span>
       <button onClick={() => onRemove(toast.id)} className="ml-2 p-0.5 rounded hover:bg-black/10 cursor-pointer">
         <X size={14} />
       </button>

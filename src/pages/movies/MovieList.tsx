@@ -62,11 +62,11 @@ export function MovieList() {
       />
 
       <div className="relative">
-        <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+        <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500" />
         <input
           type="text" placeholder="搜索片名或导演..."
           value={search} onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-gray-200 rounded-xl outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100"
+          className="w-full pl-10 pr-4 py-2.5 text-sm bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-xl outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100"
         />
       </div>
 
@@ -76,7 +76,7 @@ export function MovieList() {
             key={key}
             onClick={() => setStatusFilter(key)}
             className={`px-3 py-1.5 text-sm rounded-full whitespace-nowrap transition-colors cursor-pointer ${
-              statusFilter === key ? 'bg-primary-500 text-white' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'
+              statusFilter === key ? 'bg-primary-500 text-white' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:bg-gray-950'
             }`}
           >
             {label}
@@ -95,7 +95,7 @@ export function MovieList() {
       )}
 
       {loading ? (
-        <div className="text-center py-12 text-gray-400 text-sm">加载中...</div>
+        <div className="text-center py-12 text-gray-400 dark:text-gray-500 text-sm">加载中...</div>
       ) : filtered.length === 0 ? (
         <EmptyState
           title="还没有电影记录"
@@ -115,14 +115,14 @@ export function MovieList() {
                   </div>
                 )}
                 <div className="flex-1 min-w-0">
-                  <h3 className="font-semibold text-gray-900 truncate">{movie.title}</h3>
-                  <p className="text-sm text-gray-500 mt-0.5">{movie.director || movie.year || '未知'}</p>
+                  <h3 className="font-semibold text-gray-900 dark:text-gray-100 truncate">{movie.title}</h3>
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">{movie.director || movie.year || '未知'}</p>
                   {movie.rating ? <StarRating value={movie.rating} readonly size={14} /> : null}
                   <div className="flex items-center gap-2 mt-2">
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-amber-50 text-amber-600">
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-600">
                       {statusLabels[movie.status]}
                     </span>
-                    <span className="text-xs text-gray-400">{formatDate(movie.createdAt)}</span>
+                    <span className="text-xs text-gray-400 dark:text-gray-500">{formatDate(movie.createdAt)}</span>
                   </div>
                 </div>
               </div>

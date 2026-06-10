@@ -14,8 +14,8 @@ export function EmptyState({ icon, title, description, action }: EmptyStateProps
       <div className="text-gray-300 mb-4">
         {icon || <Inbox size={48} />}
       </div>
-      <h3 className="text-base font-medium text-gray-600 mb-1">{title}</h3>
-      {description && <p className="text-sm text-gray-400 mb-4 max-w-xs">{description}</p>}
+      <h3 className="text-base font-medium text-gray-600 dark:text-gray-400 mb-1">{title}</h3>
+      {description && <p className="text-sm text-gray-400 dark:text-gray-500 mb-4 max-w-xs">{description}</p>}
       {action && <div>{action}</div>}
     </div>
   );

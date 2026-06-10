@@ -91,7 +91,7 @@ export function NoteForm() {
   };
 
   if (loading) {
-    return <div className="text-center py-12 text-gray-400">加载中...</div>;
+    return <div className="text-center py-12 text-gray-400 dark:text-gray-500">加载中...</div>;
   }
 
   return (
@@ -114,24 +114,24 @@ export function NoteForm() {
               </div>
             ))}
             {images.length < 9 && (
-              <label className="w-20 h-20 rounded-xl bg-gray-100 flex items-center justify-center cursor-pointer hover:bg-gray-200 transition-colors">
-                <ImagePlus size={24} className="text-gray-400" />
+              <label className="w-20 h-20 rounded-xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center cursor-pointer hover:bg-gray-200 dark:bg-gray-700 transition-colors">
+                <ImagePlus size={24} className="text-gray-400 dark:text-gray-500" />
                 <input type="file" accept="image/*" multiple className="hidden"
                   onChange={(e) => { if (e.target.files) addImages(e.target.files); e.target.value = ''; }} />
               </label>
             )}
           </div>
-          {imgUploading && <p className="text-xs text-gray-400 mt-1">图片处理中...</p>}
+          {imgUploading && <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">图片处理中...</p>}
           {imgError && <p className="text-xs text-red-500 mt-1">{imgError}</p>}
         </div>
 
         {/* Mood */}
         <div>
-          <label className="text-sm font-medium text-gray-700 block mb-2">心情</label>
+          <label className="text-sm font-medium text-gray-700 dark:text-gray-300 block mb-2">心情</label>
           <div className="flex gap-2 flex-wrap">
             {moods.map(({ value, emoji, label }) => (
               <button key={value} type="button" onClick={() => setMood(mood === value ? undefined : value)}
-                className={`px-3 py-1.5 text-sm rounded-full transition-colors cursor-pointer ${mood === value ? 'bg-pink-100 text-pink-700 border border-pink-300' : 'bg-white text-gray-600 border border-gray-200'}`}>
+                className={`px-3 py-1.5 text-sm rounded-full transition-colors cursor-pointer ${mood === value ? 'bg-pink-100 text-pink-700 border border-pink-300' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-600'}`}>
                 {emoji} {label}
               </button>
             ))}
@@ -140,11 +140,11 @@ export function NoteForm() {
 
         {/* Weather */}
         <div>
-          <label className="text-sm font-medium text-gray-700 block mb-2">天气</label>
+          <label className="text-sm font-medium text-gray-700 dark:text-gray-300 block mb-2">天气</label>
           <div className="flex gap-2 flex-wrap">
             {weathers.map(({ value, emoji, label }) => (
               <button key={value} type="button" onClick={() => setWeather(weather === value ? undefined : value)}
-                className={`px-3 py-1.5 text-sm rounded-full transition-colors cursor-pointer ${weather === value ? 'bg-blue-100 text-blue-700 border border-blue-300' : 'bg-white text-gray-600 border border-gray-200'}`}>
+                className={`px-3 py-1.5 text-sm rounded-full transition-colors cursor-pointer ${weather === value ? 'bg-blue-100 text-blue-700 border border-blue-300' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-600'}`}>
                 {emoji} {label}
               </button>
             ))}
@@ -153,7 +153,7 @@ export function NoteForm() {
 
         {/* Tags */}
         <div>
-          <label className="text-sm font-medium text-gray-700 block mb-2">标签</label>
+          <label className="text-sm font-medium text-gray-700 dark:text-gray-300 block mb-2">标签</label>
           <div className="flex gap-2">
             <Input value={tagInput} onChange={(e) => setTagInput(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addTag(); } }}

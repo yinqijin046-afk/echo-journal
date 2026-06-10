@@ -112,7 +112,7 @@ export function BookForm() {
   };
 
   if (loading) {
-    return <div className="text-center py-12 text-gray-400">加载中...</div>;
+    return <div className="text-center py-12 text-gray-400 dark:text-gray-500">加载中...</div>;
   }
 
   return (
@@ -125,7 +125,7 @@ export function BookForm() {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="relative w-28 h-36 rounded-xl overflow-hidden bg-gray-100 flex items-center justify-center cursor-pointer hover:bg-gray-200 transition-colors"
+            className="relative w-28 h-36 rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800 flex items-center justify-center cursor-pointer hover:bg-gray-200 dark:bg-gray-700 transition-colors"
           >
             {cover ? (
               <>
@@ -135,7 +135,7 @@ export function BookForm() {
                 </div>
               </>
             ) : (
-              <Camera size={28} className="text-gray-400" />
+              <Camera size={28} className="text-gray-400 dark:text-gray-500" />
             )}
           </button>
           <input ref={fileInputRef} type="file" accept="image/*" onChange={handleCoverUpload} className="hidden" />
@@ -146,7 +146,7 @@ export function BookForm() {
 
         {/* Status */}
         <div>
-          <label className="text-sm font-medium text-gray-700 block mb-2">阅读状态</label>
+          <label className="text-sm font-medium text-gray-700 dark:text-gray-300 block mb-2">阅读状态</label>
           <div className="flex gap-2">
             {statusOptions.map(({ value, label }) => (
               <button
@@ -154,7 +154,7 @@ export function BookForm() {
                 type="button"
                 onClick={() => setStatus(value)}
                 className={`px-4 py-2 text-sm rounded-full transition-colors cursor-pointer ${
-                  status === value ? 'bg-primary-500 text-white' : 'bg-white text-gray-600 border border-gray-200'
+                  status === value ? 'bg-primary-500 text-white' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-600'
                 }`}
               >
                 {label}
@@ -165,7 +165,7 @@ export function BookForm() {
 
         {/* Rating */}
         <div>
-          <label className="text-sm font-medium text-gray-700 block mb-2">评分</label>
+          <label className="text-sm font-medium text-gray-700 dark:text-gray-300 block mb-2">评分</label>
           <StarRating value={rating} onChange={setRating} size={24} />
         </div>
 
@@ -173,7 +173,7 @@ export function BookForm() {
 
         {/* Tags */}
         <div>
-          <label className="text-sm font-medium text-gray-700 block mb-2">标签</label>
+          <label className="text-sm font-medium text-gray-700 dark:text-gray-300 block mb-2">标签</label>
           <div className="flex gap-2">
             <Input
               value={tagInput}

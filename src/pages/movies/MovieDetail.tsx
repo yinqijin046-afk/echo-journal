@@ -24,7 +24,7 @@ export function MovieDetail() {
 
   useEffect(() => { if (id) getMovie(id).then(setMovie); }, [id, getMovie]);
 
-  if (!movie) return <div className="text-center py-12 text-gray-400">加载中...</div>;
+  if (!movie) return <div className="text-center py-12 text-gray-400 dark:text-gray-500">加载中...</div>;
 
   const handleDelete = async () => {
     await deleteMovie(movie.id);
@@ -38,10 +38,10 @@ export function MovieDetail() {
         backTo="/movies"
         action={
           <div className="flex gap-1">
-            <button onClick={() => navigate(`/movies/${movie.id}/edit`)} className="p-2 rounded-lg hover:bg-gray-100 cursor-pointer">
-              <Pencil size={18} className="text-gray-500" />
+            <button onClick={() => navigate(`/movies/${movie.id}/edit`)} className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer">
+              <Pencil size={18} className="text-gray-500 dark:text-gray-400" />
             </button>
-            <button onClick={() => setShowDelete(true)} className="p-2 rounded-lg hover:bg-red-50 cursor-pointer">
+            <button onClick={() => setShowDelete(true)} className="p-2 rounded-lg hover:bg-red-50 dark:bg-red-900/30 cursor-pointer">
               <Trash2 size={18} className="text-red-400" />
             </button>
           </div>
@@ -58,25 +58,25 @@ export function MovieDetail() {
             </div>
           )}
           <div className="flex-1 min-w-0">
-            <h2 className="text-xl font-bold text-gray-900">{movie.title}</h2>
-            <p className="text-base text-gray-600 mt-1">{movie.director || '未知导演'}</p>
-            {movie.year && <p className="text-sm text-gray-400 mt-0.5">{movie.year}{movie.country && ` / ${movie.country}`}</p>}
+            <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100">{movie.title}</h2>
+            <p className="text-base text-gray-600 dark:text-gray-400 mt-1">{movie.director || '未知导演'}</p>
+            {movie.year && <p className="text-sm text-gray-400 dark:text-gray-500 mt-0.5">{movie.year}{movie.country && ` / ${movie.country}`}</p>}
             <div className="mt-2"><StarRating value={movie.rating} readonly size={16} /></div>
-            <span className="inline-block mt-2 text-xs px-2 py-0.5 rounded-full bg-amber-50 text-amber-600">{statusLabels[movie.status]}</span>
+            <span className="inline-block mt-2 text-xs px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-600">{statusLabels[movie.status]}</span>
           </div>
         </div>
       </Card>
 
       {movie.review && (
         <Card className="p-5">
-          <h3 className="text-sm font-semibold text-gray-500 mb-2">我的评价</h3>
-          <p className="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">{movie.review}</p>
+          <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-2">我的评价</h3>
+          <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed whitespace-pre-wrap">{movie.review}</p>
         </Card>
       )}
 
       {movie.tags.length > 0 && (
         <Card className="p-5">
-          <h3 className="text-sm font-semibold text-gray-500 mb-2">标签</h3>
+          <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-2">标签</h3>
           <div className="flex gap-1.5 flex-wrap">
             {movie.tags.map((tag) => <Tag key={tag} label={tag} color="movie" />)}
           </div>
@@ -85,7 +85,7 @@ export function MovieDetail() {
 
       <Button variant="secondary" className="w-full" onClick={() => setShowShare(true)}><Share2 size={16} className="mr-2" /> 生成分享卡片</Button>
 
-      <p className="text-xs text-gray-400 text-center">创建于 {formatDateFull(movie.createdAt)}</p>
+      <p className="text-xs text-gray-400 dark:text-gray-500 text-center">创建于 {formatDateFull(movie.createdAt)}</p>
 
       <ShareCard
         open={showShare}

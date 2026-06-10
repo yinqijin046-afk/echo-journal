@@ -54,34 +54,34 @@ export function Stats() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <Card className="p-4 text-center">
           <BookOpen size={20} className="text-book mx-auto mb-1" />
-          <p className="text-2xl font-bold text-gray-900">{books.length}</p>
-          <p className="text-xs text-gray-500">书籍</p>
+          <p className="text-2xl font-bold text-gray-900 dark:text-gray-100">{books.length}</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400">书籍</p>
         </Card>
         <Card className="p-4 text-center">
           <Film size={20} className="text-movie mx-auto mb-1" />
-          <p className="text-2xl font-bold text-gray-900">{movies.length}</p>
-          <p className="text-xs text-gray-500">电影</p>
+          <p className="text-2xl font-bold text-gray-900 dark:text-gray-100">{movies.length}</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400">电影</p>
         </Card>
         <Card className="p-4 text-center">
           <Music size={20} className="text-music mx-auto mb-1" />
-          <p className="text-2xl font-bold text-gray-900">{musicList.length}</p>
-          <p className="text-xs text-gray-500">音乐</p>
+          <p className="text-2xl font-bold text-gray-900 dark:text-gray-100">{musicList.length}</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400">音乐</p>
         </Card>
         <Card className="p-4 text-center">
           <PenLine size={20} className="text-note mx-auto mb-1" />
-          <p className="text-2xl font-bold text-gray-900">{notes.length}</p>
-          <p className="text-xs text-gray-500">随笔</p>
+          <p className="text-2xl font-bold text-gray-900 dark:text-gray-100">{notes.length}</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400">随笔</p>
         </Card>
       </div>
 
       {total === 0 ? (
-        <Card className="p-8 text-center text-sm text-gray-400">还没有记录，开始记录后这里会展示统计数据</Card>
+        <Card className="p-8 text-center text-sm text-gray-400 dark:text-gray-500">还没有记录，开始记录后这里会展示统计数据</Card>
       ) : (
         <>
           {/* Rating Distribution */}
           {ratingDist.some((d) => d.count > 0) && (
             <Card className="p-5">
-              <h3 className="text-sm font-semibold text-gray-700 mb-4">评分分布</h3>
+              <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-4">评分分布</h3>
               <ResponsiveContainer width="100%" height={200}>
                 <BarChart data={ratingDist}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -97,7 +97,7 @@ export function Stats() {
           {/* Book Status */}
           {bookStatusData.length > 0 && (
             <Card className="p-5">
-              <h3 className="text-sm font-semibold text-gray-700 mb-4">阅读状态分布</h3>
+              <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-4">阅读状态分布</h3>
               <ResponsiveContainer width="100%" height={200}>
                 <PieChart>
                   <Pie data={bookStatusData} cx="50%" cy="50%" innerRadius={40} outerRadius={80} dataKey="value" label={({ name, value }) => `${name}: ${value}`}>
@@ -112,7 +112,7 @@ export function Stats() {
           {/* Mood Distribution */}
           {moodData.length > 0 && (
             <Card className="p-5">
-              <h3 className="text-sm font-semibold text-gray-700 mb-4">心情分布</h3>
+              <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-4">心情分布</h3>
               <ResponsiveContainer width="100%" height={200}>
                 <PieChart>
                   <Pie data={moodData} cx="50%" cy="50%" innerRadius={40} outerRadius={80} dataKey="value" label={({ name, value }) => `${name}: ${value}`}>

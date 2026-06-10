@@ -63,13 +63,13 @@ export function BookList() {
 
       {/* Search */}
       <div className="relative">
-        <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+        <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500" />
         <input
           type="text"
           placeholder="搜索书名或作者..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-gray-200 rounded-xl outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100"
+          className="w-full pl-10 pr-4 py-2.5 text-sm bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-xl outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100"
         />
       </div>
 
@@ -80,7 +80,7 @@ export function BookList() {
             key={key}
             onClick={() => setStatusFilter(key)}
             className={`px-3 py-1.5 text-sm rounded-full whitespace-nowrap transition-colors cursor-pointer ${
-              statusFilter === key ? 'bg-primary-500 text-white' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'
+              statusFilter === key ? 'bg-primary-500 text-white' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:bg-gray-950'
             }`}
           >
             {label}
@@ -105,7 +105,7 @@ export function BookList() {
 
       {/* Book List */}
       {loading ? (
-        <div className="text-center py-12 text-gray-400 text-sm">加载中...</div>
+        <div className="text-center py-12 text-gray-400 dark:text-gray-500 text-sm">加载中...</div>
       ) : filtered.length === 0 ? (
         <EmptyState
           title="还没有书籍记录"
@@ -125,14 +125,14 @@ export function BookList() {
                   </div>
                 )}
                 <div className="flex-1 min-w-0">
-                  <h3 className="font-semibold text-gray-900 truncate">{book.title}</h3>
-                  <p className="text-sm text-gray-500 mt-0.5">{book.author}</p>
+                  <h3 className="font-semibold text-gray-900 dark:text-gray-100 truncate">{book.title}</h3>
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">{book.author}</p>
                   {book.rating ? <StarRating value={book.rating} readonly size={14} /> : null}
                   <div className="flex items-center gap-2 mt-2">
                     <span className="text-xs px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-600">
                       {statusLabels[book.status]}
                     </span>
-                    <span className="text-xs text-gray-400">{formatDate(book.createdAt)}</span>
+                    <span className="text-xs text-gray-400 dark:text-gray-500">{formatDate(book.createdAt)}</span>
                   </div>
                 </div>
               </div>

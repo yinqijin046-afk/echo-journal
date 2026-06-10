@@ -90,7 +90,7 @@ export function MusicForm() {
   };
 
   if (loading) {
-    return <div className="text-center py-12 text-gray-400">加载中...</div>;
+    return <div className="text-center py-12 text-gray-400 dark:text-gray-500">加载中...</div>;
   }
 
   return (
@@ -99,7 +99,7 @@ export function MusicForm() {
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="flex justify-center">
           <button type="button" onClick={() => fileInputRef.current?.click()}
-            className="relative w-28 h-28 rounded-xl overflow-hidden bg-gray-100 flex items-center justify-center cursor-pointer hover:bg-gray-200 transition-colors">
+            className="relative w-28 h-28 rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800 flex items-center justify-center cursor-pointer hover:bg-gray-200 dark:bg-gray-700 transition-colors">
             {cover ? (
               <>
                 <img src={cover} alt="Cover" className="w-full h-full object-cover" />
@@ -107,7 +107,7 @@ export function MusicForm() {
                   <Camera size={24} className="text-white" />
                 </div>
               </>
-            ) : <Camera size={28} className="text-gray-400" />}
+            ) : <Camera size={28} className="text-gray-400 dark:text-gray-500" />}
           </button>
           <input ref={fileInputRef} type="file" accept="image/*" onChange={handleCoverUpload} className="hidden" />
         </div>
@@ -120,20 +120,20 @@ export function MusicForm() {
         </div>
 
         <div>
-          <label className="text-sm font-medium text-gray-700 block mb-2">收听状态</label>
+          <label className="text-sm font-medium text-gray-700 dark:text-gray-300 block mb-2">收听状态</label>
           <div className="flex gap-2">
             {statusOptions.map(({ value, label }) => (
               <button key={value} type="button" onClick={() => setStatus(value)}
-                className={`px-4 py-2 text-sm rounded-full transition-colors cursor-pointer ${status === value ? 'bg-primary-500 text-white' : 'bg-white text-gray-600 border border-gray-200'}`}>{label}</button>
+                className={`px-4 py-2 text-sm rounded-full transition-colors cursor-pointer ${status === value ? 'bg-primary-500 text-white' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-600'}`}>{label}</button>
             ))}
           </div>
         </div>
 
-        <div><label className="text-sm font-medium text-gray-700 block mb-2">评分</label><StarRating value={rating} onChange={setRating} size={24} /></div>
+        <div><label className="text-sm font-medium text-gray-700 dark:text-gray-300 block mb-2">评分</label><StarRating value={rating} onChange={setRating} size={24} /></div>
         <Textarea label="评价" value={review} onChange={(e) => setReview(e.target.value)} placeholder="写下你的想法..." rows={4} />
 
         <div>
-          <label className="text-sm font-medium text-gray-700 block mb-2">标签</label>
+          <label className="text-sm font-medium text-gray-700 dark:text-gray-300 block mb-2">标签</label>
           <div className="flex gap-2">
             <Input value={tagInput} onChange={(e) => setTagInput(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addTag(); } }}

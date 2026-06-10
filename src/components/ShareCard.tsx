@@ -73,13 +73,13 @@ export function ShareCard({ open, onClose, type, data }: ShareCardProps) {
           className={`w-full aspect-[4/5] rounded-2xl bg-gradient-to-br ${config.bgGradient} p-6 flex flex-col justify-between shadow-inner relative overflow-hidden`}
         >
           {/* Decorative circles */}
-          <div className="absolute top-[-40px] right-[-40px] w-40 h-40 rounded-full bg-white/30" />
-          <div className="absolute bottom-[-20px] left-[-20px] w-32 h-32 rounded-full bg-white/20" />
+          <div className="absolute top-[-40px] right-[-40px] w-40 h-40 rounded-full bg-white dark:bg-gray-800/30" />
+          <div className="absolute bottom-[-20px] left-[-20px] w-32 h-32 rounded-full bg-white dark:bg-gray-800/20" />
 
           <div className="relative z-10">
             <div className="flex items-center gap-2 mb-4">
               <span className="text-2xl">{config.icon}</span>
-              <span className="text-xs font-medium text-gray-500 bg-white/80 px-3 py-1 rounded-full">
+              <span className="text-xs font-medium text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800/80 px-3 py-1 rounded-full">
                 Echo Journal
               </span>
             </div>
@@ -92,15 +92,15 @@ export function ShareCard({ open, onClose, type, data }: ShareCardProps) {
               </div>
             )}
 
-            <h2 className="text-2xl font-bold text-gray-900 leading-tight">{data.title}</h2>
-            <p className="text-base text-gray-600 mt-1">{data.subtitle}</p>
-            {data.extra && <p className="text-sm text-gray-400 mt-0.5">{data.extra}</p>}
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 leading-tight">{data.title}</h2>
+            <p className="text-base text-gray-600 dark:text-gray-400 mt-1">{data.subtitle}</p>
+            {data.extra && <p className="text-sm text-gray-400 dark:text-gray-500 mt-0.5">{data.extra}</p>}
           </div>
 
           <div className="relative z-10">
             {stars && <p className="text-xl mb-3">{stars}</p>}
             {data.review && (
-              <p className="text-sm text-gray-600 leading-relaxed line-clamp-4 bg-white/60 rounded-xl p-3">
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed line-clamp-4 bg-white dark:bg-gray-800/60 rounded-xl p-3">
                 {data.review}
               </p>
             )}
